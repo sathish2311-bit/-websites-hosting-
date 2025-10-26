@@ -1,0 +1,277 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ring 2 Ride - Professional Driver Services</title>
+<style>
+:root{
+  --brand:#0b76ef;
+  --accent:#06b6d4;
+  --muted:#6b7280;
+  --bg:#f6fbff;
+  --card:#ffffff;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#0f172a;min-height:100vh;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;background:linear-gradient(135deg,var(--brand) 0%,var(--accent) 100%);color:white;position:relative;box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:12px;animation:fadeInLeft 0.6s ease}
+.logo-shape{width:80px;height:80px;background:linear-gradient(145deg, #1a5fb4, #0b76ef);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,0.3),inset 0 2px 4px rgba(255,255,255,0.2);animation:float 3s ease-in-out infinite;border:4px solid #06b6d4;font-family:Arial,sans-serif;letter-spacing:2px;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-15px)}}
+@keyframes glow{0%,100%{box-shadow:0 6px 16px rgba(0,0,0,0.3),inset 0 2px 4px rgba(255,255,255,0.2),0 0 20px rgba(255,215,0,0.3)}50%{box-shadow:0 6px 16px rgba(0,0,0,0.3),inset 0 2px 4px rgba(255,255,255,0.2),0 0 30px rgba(255,215,0,0.6)}}
+h1{margin:0;font-size:28px;font-weight:700}
+.tag{font-size:13px;color:#e0f2fe;margin-top:4px;font-style:italic}
+.motto{font-size:16px;color:#fff;margin-top:6px;font-weight:600;letter-spacing:1px}
+.phone-booking-wrapper{display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:200px;animation:fadeInRight 0.6s ease}
+.btn,.phone-box{display:flex;justify-content:center;align-items:center;width:100%;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-weight:700;font-size:14px;text-decoration:none;transition:all 0.3s ease}
+.btn{background:white;color:var(--brand);border:none;cursor:pointer;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);transition:left 0.5s}
+.btn:hover::before{left:100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.15);animation:pulse 0.6s ease}
+.phone-box{background:rgba(255,255,255,0.95);color:var(--brand);animation:bounce 2s ease-in-out infinite}
+.phone-box:hover{background:white;transform:scale(1.03);animation:none}
+.section-title{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--accent));color:white;font-weight:700;padding:8px 16px;border-radius:25px;margin:24px 0 16px 0;font-size:16px;box-shadow:var(--shadow);animation:slideInLeft 0.6s ease;position:relative}
+.section-title::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--accent);transition:width 0.4s ease}
+.section-title:hover::after{width:80%}
+.container{display:flex;transition:transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);will-change:transform}
+.slide{padding:20px 30px;background:transparent;min-height:calc(100vh - 200px)}
+.card-item{background:var(--card);padding:14px 16px;margin:10px 0;border-radius:12px;box-shadow:var(--shadow);transition:all 0.3s ease;border-left:4px solid var(--brand);opacity:0;animation:fadeInUp 0.6s ease forwards}
+.card-item:nth-child(1){animation-delay:0.1s}
+.card-item:nth-child(2){animation-delay:0.2s}
+.card-item:nth-child(3){animation-delay:0.3s}
+.card-item:nth-child(4){animation-delay:0.4s}
+.card-item:nth-child(5){animation-delay:0.5s}
+.card-item:nth-child(6){animation-delay:0.6s}
+.card-item:hover{transform:translateX(5px);box-shadow:0 6px 20px rgba(0,0,0,0.12)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.service{cursor:pointer;border-left:4px solid var(--accent);position:relative;overflow:hidden}
+.service::before{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:linear-gradient(180deg,transparent,rgba(6,182,212,0.1));transition:top 0.4s ease}
+.service:hover::before{top:0}
+.service:hover{border-left-color:var(--brand);transform:scale(1.02);animation:float 1.5s ease-in-out infinite}
+.service strong{display:block;margin-bottom:6px;font-size:16px;color:var(--brand)}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.category-box{background:var(--card);padding:16px;border-radius:10px;box-shadow:var(--shadow);text-align:center;font-weight:600;transition:all 0.3s ease;border:2px solid transparent;opacity:0;animation:fadeInUp 0.5s ease forwards}
+.category-box:nth-child(1){animation-delay:0.1s}
+.category-box:nth-child(2){animation-delay:0.15s}
+.category-box:nth-child(3){animation-delay:0.2s}
+.category-box:nth-child(4){animation-delay:0.25s}
+.category-box:nth-child(5){animation-delay:0.3s}
+.category-box:nth-child(6){animation-delay:0.35s}
+.category-box:nth-child(7){animation-delay:0.4s}
+.category-box:nth-child(8){animation-delay:0.45s}
+.category-box:nth-child(9){animation-delay:0.5s}
+.category-box:hover{border-color:var(--brand);transform:translateY(-4px) rotate(2deg);box-shadow:0 8px 24px rgba(11,118,239,0.15)}
+.nav-buttons{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:100}
+.nav-btn{width:42px;height:42px;border-radius:50%;background:var(--brand);color:white;border:none;cursor:pointer;font-weight:700;font-size:16px;transition:all 0.3s ease;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.nav-btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,0.3);transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s}
+.nav-btn:hover::after{width:100%;height:100%}
+.nav-btn:hover{transform:scale(1.1);background:var(--accent)}
+.nav-btn.active{background:var(--accent);box-shadow:0 6px 20px rgba(6,182,212,0.4);transform:scale(1.15);animation:pulse 1s ease-in-out infinite}
+.testimonial{font-style:italic;background:linear-gradient(135deg, #fff 0%, #f0f9ff 100%)}
+footer{text-align:center;padding:16px;color:var(--muted);background:linear-gradient(180deg, transparent, #f0f9ff);margin-top:40px;font-size:14px}
+.highlight{color:var(--brand);font-weight:600}
+.info-text{margin:12px 0;line-height:1.6}
+  @media (max-width:768px){
+  header{flex-direction:column;gap:20px;padding:16px 20px}
+  .logo-shape{width:70px;height:70px;font-size:24px}
+  h1{font-size:24px}
+  .motto{font-size:14px}
+  .phone-booking-wrapper{width:100%;max-width:300px}
+  .btn,.phone-box{font-size:13px}
+  .slide{padding:16px 20px}
+  .services{grid-template-columns:1fr}
+  .categories{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .nav-buttons{bottom:16px;gap:8px}
+  .nav-btn{width:38px;height:38px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-shape">R2R</div>
+    <div>
+      <h1>Ring 2 Ride</h1>
+      <div class="tag">Your journey, our responsibility</div>
+      <div class="motto">RING • RIDE • RELAX</div>
+    </div>
+  </div>
+  <div class="phone-booking-wrapper">
+    <button id="bookBtn" class="btn" aria-label="Book via WhatsApp">📲 Book via WhatsApp</button>
+    <a href="tel:+917305040916" class="phone-box" aria-label="Call us">📞 7305040916</a>
+  </div>
+</header>
+
+<div id="slidesWrapper" style="overflow:hidden">
+  <div id="slides" class="container" aria-live="polite">
+    <section class="slide" aria-label="Slide 1: Why Choose Us and Categories">
+      <div class="section-title">✨ WHY CHOOSE US?</div>
+      <div class="card-item">✅ <strong>Verified & Experienced Drivers</strong> - All our drivers undergo thorough background checks</div>
+      <div class="card-item">⏱ <strong>On-Time Pickup</strong> - We value your time as much as you do</div>
+      <div class="card-item">📅 <strong>Hourly & Daily Packages</strong> - Flexible options to suit your needs</div>
+      <div class="card-item">📞 <strong>24/7 Customer Support</strong> - We're always here to help</div>
+      <div class="card-item">💰 <strong>Affordable & Transparent Pricing</strong> - No hidden charges, ever</div>
+      
+      <div class="section-title">🔄 HOW IT WORKS</div>
+      <div class="card-item">📲 <strong>Step 1:</strong> Call or Book via WhatsApp</div>
+      <div class="card-item">📍 <strong>Step 2:</strong> Share Your Pickup Location & Time</div>
+      <div class="card-item">🚗 <strong>Step 3:</strong> Driver Arrives Promptly at Your Doorstep</div>
+      <div class="card-item">💵 <strong>Step 4:</strong> Pay After the Ride - Hassle Free!</div>
+      
+      <div class="section-title">🎯 OUR CATEGORIES</div>
+      <div class="categories" role="list">
+        <div class="category-box">🌟 VIP</div>
+        <div class="category-box">👑 VVIP</div>
+        <div class="category-box">✈️ AIRPORTS</div>
+        <div class="category-box">🏖 TOURS</div>
+        <div class="category-box">🚂 RAILWAY STATIONS</div>
+        <div class="category-box">💼 CORPORATE EVENTS</div>
+        <div class="category-box">🗺 LOCAL/OUTSTATION</div>
+        <div class="category-box">📋 APPOINTMENTS</div>
+        <div class="category-box">🛍 VALET & SHOPPING</div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 2: Services, Mission & Testimonials">
+      <div class="section-title">🚀 OUR SERVICES</div>
+      <div class="services" id="servicesList">
+        <div class="card-item service" data-service="Outstation Drivers">
+          <strong>🛣 Outstation Drivers</strong>
+          Hire skilled drivers for long journeys or weekend getaways. Travel in comfort and safety.
+        </div>
+        <div class="card-item service" data-service="City Travel">
+          <strong>🏙 City Travel</strong>
+          Need a driver for shopping, appointments, or meetings? We've got you covered.
+        </div>
+        <div class="card-item service" data-service="After Party Pickup">
+          <strong>🎉 After Party Pickup</strong>
+          Enjoy your night without worrying about driving back. Safe rides home guaranteed.
+        </div>
+        <div class="card-item service" data-service="Elderly Assistance">
+          <strong>👴 Elderly Assistance</strong>
+          Safe and responsible drivers to assist senior citizens with care and respect.
+        </div>
+        <div class="card-item service" data-service="Valet & Event Drivers">
+          <strong>🎊 Valet & Event Drivers</strong>
+          Hire professional drivers for weddings, parties, or corporate events.
+        </div>
+        <div class="card-item service" data-service="Temporary Replacements">
+          <strong>⏰ Temporary Replacements</strong>
+          Short-term drivers for personal or business vehicles when you need them most.
+        </div>
+      </div>
+      <p class="info-text"><strong class="highlight">🌍 Service Available:</strong> Chennai and surrounding districts</p>
+      
+      <div class="section-title">🎯 OUR MISSION</div>
+      <div class="card-item">
+        We have entered this industry to provide wonderful & enhanced skillfully trained vehicle drivers with business quality standards. Our goal is to create a revolution through an unmatchable driving experience, strong customer relationships, and ensuring every customer reaches their destination happy and satisfied.
+      </div>
+      
+      <div class="section-title">💬 CUSTOMER TESTIMONIAL</div>
+      <div class="card-item testimonial">
+        <strong>"Stress-Free Daily Commute"</strong><br><br>
+        "I hate driving in city traffic, so I tried Ring 2 Ride for my daily commute to office. Best decision ever! The driver was professional, punctual, and I could relax while reaching work on time. Highly recommended!"
+      </div>
+      
+      <div class="section-title">❤️ OUR CUSTOMERS LOVE US</div>
+      <div class="card-item">
+        Whether it's daily commutes, business meetings, elderly parents' trips, school pick-ups, a safe ride home after celebrations, or last-minute weekend getaways—our customers trust and rely on us for all their driving needs. Join thousands of satisfied customers today!
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="nav-buttons">
+  <button class="nav-btn active" type="button" data-slide="0" aria-label="Go to slide 1">1</button>
+  <button class="nav-btn" type="button" data-slide="1" aria-label="Go to slide 2">2</button>
+</div>
+
+<footer>
+  <strong>Ring 2 Ride</strong> - Your Trusted Driver Partner<br>
+  © <span id="year"></span> Ring 2 Ride — All rights reserved.
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const slidesContainer = document.getElementById('slides');
+  const slides = Array.from(slidesContainer.children);
+  const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+  const bookBtn = document.getElementById('bookBtn');
+  const serviceEls = Array.from(document.querySelectorAll('.service'));
+  const yearEl = document.getElementById('year');
+  
+  if (!slidesContainer || slides.length === 0) return;
+  
+  const slideCount = slides.length;
+  slidesContainer.style.width = `${slideCount * 100}%`;
+  slides.forEach(slide => {
+    slide.style.width = `${100 / slideCount}%`;
+    slide.style.flexShrink = '0';
+  });
+  
+  let currentIndex = 0;
+  
+  function goToSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slideCount) index = slideCount - 1;
+    slidesContainer.style.transform = `translateX(-${(100 / slideCount) * index}%)`;
+    currentIndex = index;
+    navButtons.forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.slide) === currentIndex);
+    });
+  }
+  
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => goToSlide(Number(btn.dataset.slide)));
+  });
+  
+  bookBtn.addEventListener('click', () => {
+    const whatsappNumber = '917305040916';
+    const text = encodeURIComponent('Hi, I would like to book a ride with Ring 2 Ride.');
+    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+  });
+  
+  serviceEls.forEach(el => {
+    const svc = el.dataset.service;
+    el.addEventListener('click', () => {
+      const whatsappNumber = '917305040916';
+      const text = encodeURIComponent(`Hi, I am interested in the ${svc} service from Ring 2 Ride.`);
+      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+    });
+  });
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+    if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+  });
+  
+  let touchStartX = 0;
+  let touchEndX = 0;
+  
+  slidesContainer.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+  
+  slidesContainer.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 50) goToSlide(currentIndex + 1);
+    if (touchEndX - touchStartX > 50) goToSlide(currentIndex - 1);
+  });
+  
+  goToSlide(0);
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>
